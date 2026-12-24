@@ -27,6 +27,11 @@ The supported desktops are:
 
 `set_mode` is not supported on macOS, i3 or the Wayland compositors that use swaybg: it returns `Error::UnsupportedDesktop`.
 
+On KDE:
+
+- `get` returns `Error::NoImage` if the wallpaper has never been changed, even though Plasma shows its default one, or if the active wallpaper type has no image (e.g. a plain colour).
+- `Mode::Tile` has no effect on Plasma 6, which no longer supports it, but `set_mode` returns `Ok`.
+
 On Linux, the library calls the tools of each desktop, which must be available in your `PATH`:
 
 | Desktop | Tool |
