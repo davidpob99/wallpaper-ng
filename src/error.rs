@@ -32,6 +32,9 @@ pub enum Error {
     #[error("{command} exited with status code {code}")]
     CommandFailed { command: String, code: i32 },
 
+    #[error("{command} not found. Is it installed and in your PATH?")]
+    CommandNotFound { command: String },
+
     #[error("Could not find config directory")]
     NoConfigDir,
 

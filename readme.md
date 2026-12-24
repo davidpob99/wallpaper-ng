@@ -7,7 +7,7 @@ The supported desktops are:
 - Windows
 - macOS
 - GNOME
-- KDE
+- KDE (requires `qdbus`, also named `qdbus6`, `qdbus-qt6` or `qdbus-qt5`)
 - Cinnamon
 - Unity
 - Budgie

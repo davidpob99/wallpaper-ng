@@ -1,8 +1,13 @@
-use crate::{run, Error, Mode, Result};
+use crate::{run_first_available, Error, Mode, Result};
 use std::{
     fs::File,
     io::{BufRead, BufReader},
 };
+
+/// Names of the Qt D-Bus tool. Distributions rename it so that several Qt
+/// versions can be installed together: `qdbus6` (Arch, Debian, openSUSE) or
+/// `qdbus-qt6` (Fedora) on Plasma 6.
+const QDBUS_COMMANDS: [&str; 4] = ["qdbus6", "qdbus-qt6", "qdbus", "qdbus-qt5"];
 
 /// Returns the wallpaper of KDE.
 pub fn get() -> Result<String> {
@@ -59,8 +64,8 @@ for (const desktop of desktops()) {{
 }
 
 fn eval(script: &str) -> Result<()> {
-    run(
-        "qdbus",
+    run_first_available(
+        &QDBUS_COMMANDS,
         &[
             "org.kde.plasmashell",
             "/PlasmaShell",
