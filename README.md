@@ -33,7 +33,7 @@ On Linux, the library calls the tools of each desktop, which must be available i
 |---------|------|
 | GNOME, Unity, Budgie, Pantheon, Cinnamon | `gsettings` |
 | MATE, Deepin | `dconf` |
-| KDE | `qdbus` |
+| KDE | `qdbus` (also named `qdbus6`, `qdbus-qt6` or `qdbus-qt5`) |
 | XFCE | `xfconf-query` |
 | LXDE | `pcmanfm` |
 | Other Wayland compositors | `swaybg` |
