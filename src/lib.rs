@@ -15,6 +15,10 @@
 //! * Most Wayland compositors (set only, requires swaybg)
 //! * i3 (set only, requires feh)
 //!
+//! On KDE, [`get`] returns [`Error::NoImage`] if the wallpaper has never been
+//! changed or if the active wallpaper type has no image (e.g. a plain colour).
+//! [`Mode::Tile`] has no effect on Plasma 6, which no longer supports it.
+//!
 //! # Example
 //! ```no_run
 //!println!("{:?}", wallpaper_ng::get());
